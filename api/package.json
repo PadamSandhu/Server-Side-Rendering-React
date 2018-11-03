@@ -1,0 +1,13 @@
+{
+  "name": "react-ssr-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express and Passport authentication and resource API for React SSR",
+  "main": "index.js",
+  "author": "Padam Sandhu <sandhp7@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  }
+}

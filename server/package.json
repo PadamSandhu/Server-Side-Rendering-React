@@ -1,0 +1,19 @@
+{
+  "name": "react-ssr-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Universal React 16 and Redux 4 SSR renderer and client bundle",
+  "main": "build/bundle.js",
+  "author": "Padam Sandhu <sandhp7@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "build": "npm-run-all build:server build:client",
+    "build:server": "webpack --config webpack.server.js --mode production",
+    "build:client": "webpack --config webpack.client.js --mode production",
+    "start": "node build/bundle.js",
+    "dev": "npm-run-all --parallel dev:build-server dev:build-client dev:server",
+    "dev:server": "nodemon --watch build build/bundle.js",
+    "dev:build-server": "webpack --config webpack.server.js --mode development --watch",
+    "dev:build-client": "webpack --config webpack.client.js --mode development --watch"
+  }
+}

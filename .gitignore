@@ -1,0 +1,15 @@
+node_modules/
+package-lock.json
+yarn.lock
+server/build/
+server/public/bundle.js
+server/public/*.map
+coverage/
+.nyc_output/
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/
+.idea/
+*.log
