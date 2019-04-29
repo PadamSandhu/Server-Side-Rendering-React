@@ -1,0 +1,47 @@
+digraph UniversalReactSSR {
+  rankdir=LR;
+  bgcolor="#f8fafc";
+  pad="0.32";
+  nodesep=0.3;
+  ranksep=0.42;
+  fontname="Trebuchet MS";
+  node [fontname="Trebuchet MS", fontsize=10, style=filled, fillcolor="#ffffff", color="#0891b2", fontcolor="#0f172a", penwidth=1.4];
+  edge [fontname="Trebuchet MS", fontsize=8.5, color="#334155", fontcolor="#334155"];
+
+  browser [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#334155", label="Browser\n(Hydrate)"];
+
+  subgraph cluster_ssr {
+    label="Universal SSR Server (:3000)";
+    style="rounded,filled";
+    fillcolor="#ecfeff";
+    color="#0891b2";
+    fontcolor="#164e63";
+    fontsize=10.5;
+
+    loader [shape=Mrecord, fillcolor="#ffffff", color="#0891b2", label="{loadRouteData()|Fetch Route Data}"];
+    render [shape=component, fillcolor="#ffffff", color="#0891b2", label="renderer()\nrenderToString\n+ Helmet"];
+    serial [shape=note, fillcolor="#cffafe", color="#0e7490", label="serialize-javascript\nXSS-Safe State"];
+    redir [shape=box, fillcolor="#fff1f2", color="#be123c", fontcolor="#881337", label="401 -> 302\nRedirect"];
+    proxy [shape=box, fillcolor="#ffffff", color="#0891b2", label="/api Proxy\nx-forwarded-*"];
+  }
+
+  subgraph cluster_api {
+    label="API (:5000)";
+    style="rounded,filled";
+    fillcolor="#eef2ff";
+    color="#4f46e5";
+    fontcolor="#312e81";
+    fontsize=10.5;
+
+    api [shape=cylinder, fillcolor="#ffffff", color="#4f46e5", fontcolor="#312e81", label="Express + Passport\nMongoDB + OAuth"];
+  }
+
+  browser -> loader [label="GET", color="#0891b2"];
+  browser -> proxy [label="/api", color="#4f46e5"];
+  proxy -> api [color="#4f46e5"];
+  loader -> api [label="cookie", style=dashed, color="#4f46e5"];
+  loader -> render [label="store", color="#0891b2"];
+  render -> redir [label="401", style=dotted, color="#be123c"];
+  render -> serial [label="HTML", color="#0891b2"];
+  serial -> browser [label="hydrate()", constraint=false, color="#0e7490"];
+}
